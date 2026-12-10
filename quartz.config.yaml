@@ -1,0 +1,67 @@
+extends: default
+configuration:
+  pageTitle: "~/garden"
+  pageTitleSuffix: " · ~/garden"
+  baseUrl: benajibayassine.github.io/digitalgarden
+  # Analytics: create a free GoatCounter account, then replace null with:
+  #   analytics:
+  #     provider: goatcounter
+  #     websiteId: YOUR-GOATCOUNTER-CODE
+  analytics: null
+  theme:
+    fontOrigin: googleFonts
+    cdnCaching: true
+    typography:
+      header: IBM Plex Mono
+      body: IBM Plex Sans
+      code: IBM Plex Mono
+    colors:
+      lightMode:
+        light: "#ffffff"
+        lightgray: "#dbe9f7"
+        gray: "#6f95bd"
+        darkgray: "#163a5f"
+        dark: "#042c53"
+        secondary: "#185fa5"
+        tertiary: "#378add"
+        highlight: "rgba(55, 138, 221, 0.10)"
+        textHighlight: "#fff23688"
+      darkMode:
+        light: "#0d1620"
+        lightgray: "#1f2f40"
+        gray: "#6f8fb0"
+        darkgray: "#c7dcf0"
+        dark: "#e6f1fb"
+        secondary: "#85b7eb"
+        tertiary: "#5da3e8"
+        highlight: "rgba(133, 183, 235, 0.12)"
+        textHighlight: "#b3aa0288"
+plugins:
+  # GitHub Pages project sites must not get a CNAME file.
+  - source: "@quartz-community/cname"
+    enabled: false
+  # Notebook header fields: entry number, date and status from each note's frontmatter.
+  - source: "@quartz-community/note-properties"
+    enabled: true
+    options:
+      includeAll: false
+      includedProperties:
+        - no
+        - date
+        - status
+      excludedProperties: []
+      hidePropertiesView: false
+      collapsed: false
+  - source: "@quartz-community/tag-list"
+    enabled: true
+  - source: "@quartz-community/footer"
+    enabled: true
+    options:
+      links:
+        Subscribe: https://benajibayassine.github.io/digitalgarden/subscribe
+        RSS: https://benajibayassine.github.io/digitalgarden/index.xml
+        GitHub: https://github.com/benajibayassine
+        Discord Community: null
+  # Comments: turned on once GitHub Discussions and giscus are set up (see README).
+  - source: "@quartz-community/comments"
+    enabled: false

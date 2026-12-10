@@ -1,0 +1,174 @@
+@use "./variables.scss" as *;
+
+// ~/garden: lab notebook look.
+// Plain page, a red margin line, and a preprinted header with one rule under it.
+
+:root {
+  --margin-red: rgba(226, 75, 74, 0.55);
+}
+
+// The red margin line down the reading column.
+main.center {
+  position: relative;
+  box-sizing: border-box;
+  max-width: 100%;
+  padding-left: 2.75rem;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 1.25rem;
+    width: 1.5px;
+    background: var(--margin-red);
+    pointer-events: none;
+  }
+}
+
+@media all and (max-width: 800px) {
+  main.center {
+    padding-left: 2rem;
+
+    &::before {
+      left: 0.75rem;
+    }
+  }
+}
+
+// The preprinted header: one solid rule under the title block.
+.page-header {
+  border-bottom: 1px solid var(--secondary);
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.article-title {
+  font-family: var(--headerFont);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+// Notebook fields (No., Date, Status) drawn as preprinted blanks.
+details.note-properties {
+  border: none;
+  background: none;
+  padding: 0;
+  margin: 0.5rem 0 0.25rem;
+
+  > summary {
+    display: none;
+  }
+
+  .metadata-content {
+    display: block;
+    padding: 0;
+    margin: 0;
+    border: none;
+    background: none;
+  }
+
+  .metadata-properties {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.25rem;
+    padding: 0;
+    margin: 0;
+    border: none;
+    background: none;
+  }
+
+  .note-properties-row {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    padding: 0;
+    margin: 0;
+    border: none;
+    background: none;
+    min-height: 0;
+  }
+
+  .note-properties-key {
+    font-family: var(--codeFont);
+    font-size: 0.75rem;
+    color: var(--tertiary);
+    padding: 0;
+    width: auto;
+    min-width: 0;
+
+    .metadata-property-icon {
+      display: none;
+    }
+
+    .metadata-property-key-input {
+      font-size: 0;
+    }
+
+    .metadata-property-key-input::before {
+      font-size: 0.75rem;
+    }
+  }
+
+  .note-properties-row[data-property-key="no"] .metadata-property-key-input::before {
+    content: "No.";
+  }
+
+  .note-properties-row[data-property-key="date"] .metadata-property-key-input::before {
+    content: "Date";
+  }
+
+  .note-properties-row[data-property-key="status"] .metadata-property-key-input::before {
+    content: "Status";
+  }
+
+  .note-properties-value,
+  .note-properties-value * {
+    font-family: var(--codeFont);
+    font-size: 0.8rem;
+    color: var(--dark);
+    background: none;
+    border: none;
+    padding: 0;
+    min-height: 0;
+  }
+
+  .note-properties-value {
+    border-bottom: 1px solid var(--lightgray);
+    padding: 0 0.4rem;
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 0;
+  }
+
+  .note-properties-value * {
+    width: auto;
+    white-space: nowrap;
+  }
+}
+
+// The notebook fields already carry the date, so drop the duplicate line.
+.page-header:has(details.note-properties) .content-meta {
+  display: none;
+}
+
+// Site title in the sidebar reads like a terminal path.
+.page-title {
+  font-family: var(--codeFont);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+// Links: quiet underline, notebook blue.
+article a.internal {
+  background: none;
+  border-bottom: 1px solid var(--tertiary);
+  border-radius: 0;
+  padding: 0;
+}
+
+// Tags as small mono labels.
+ul.tags a.tag-link {
+  font-family: var(--codeFont);
+  font-size: 0.75rem;
+}

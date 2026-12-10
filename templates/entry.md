@@ -1,6 +1,5 @@
 ---
 title: Title of the entry
-no: "001"
 date: 2026-12-10
 status: seedling
 tags:

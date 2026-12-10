@@ -7,7 +7,7 @@ Live at: https://benajibayassine.github.io/digitalgarden
 ## Adding an entry
 
 1. Copy `templates/entry.md` into `content/notes/` (writing) or `content/works/` (things you make).
-2. Fill in the frontmatter: `title`, `no` (next entry number), `date`, `status` (`seedling`, `budding` or `evergreen`) and `tags`.
+2. Fill in the frontmatter: `title`, `date`, `status` (`seedling`, `budding` or `evergreen`) and `tags`.
 3. Put any images, PDFs or audio in `content/attachments/` and embed them as shown in the template.
 4. Commit to `main`. The site rebuilds in about a minute.
 
@@ -18,7 +18,7 @@ You can do all of this from github.com in a browser, phone included: use "Add fi
 - `content/`: everything published on the site
 - `templates/`: the entry template (not published)
 - `quartz.config.yaml`: site settings (title, colors, fonts, plugins)
-- `quartz/styles/custom.scss`: the lab-notebook look
+- `quartz/styles/custom.scss`: the bento-card look
 - `.github/workflows/deploy.yml`: build and deploy
 
 ## Still to set up

@@ -1,7 +1,7 @@
 extends: default
 configuration:
-  pageTitle: "~/garden"
-  pageTitleSuffix: " · ~/garden"
+  pageTitle: "Yassine's garden"
+  pageTitleSuffix: " · Yassine's garden"
   baseUrl: benajibayassine.github.io/digitalgarden
   # Analytics: create a free GoatCounter account, then replace null with:
   #   analytics:
@@ -12,48 +12,48 @@ configuration:
     fontOrigin: googleFonts
     cdnCaching: true
     typography:
-      header: IBM Plex Mono
-      body: IBM Plex Sans
-      code: IBM Plex Mono
+      header: Inter
+      body: Inter
+      code: JetBrains Mono
     colors:
       lightMode:
-        light: "#ffffff"
-        lightgray: "#dbe9f7"
-        gray: "#6f95bd"
-        darkgray: "#163a5f"
-        dark: "#042c53"
-        secondary: "#185fa5"
-        tertiary: "#378add"
-        highlight: "rgba(55, 138, 221, 0.10)"
-        textHighlight: "#fff23688"
+        light: "#f4f4f6"
+        lightgray: "#e4e4e7"
+        gray: "#8a8a93"
+        darkgray: "#3f3f46"
+        dark: "#18181b"
+        secondary: "#6d4ae8"
+        tertiary: "#a78bfa"
+        highlight: "rgba(124, 92, 250, 0.10)"
+        textHighlight: "#fde68a99"
       darkMode:
-        light: "#0d1620"
-        lightgray: "#1f2f40"
-        gray: "#6f8fb0"
-        darkgray: "#c7dcf0"
-        dark: "#e6f1fb"
-        secondary: "#85b7eb"
-        tertiary: "#5da3e8"
-        highlight: "rgba(133, 183, 235, 0.12)"
-        textHighlight: "#b3aa0288"
+        light: "#0f0f12"
+        lightgray: "#2a2a31"
+        gray: "#8a8a93"
+        darkgray: "#d4d4d8"
+        dark: "#f4f4f5"
+        secondary: "#a78bfa"
+        tertiary: "#c4b5fd"
+        highlight: "rgba(167, 139, 250, 0.14)"
+        textHighlight: "#a1620788"
 plugins:
   # GitHub Pages project sites must not get a CNAME file.
   - source: "@quartz-community/cname"
     enabled: false
-  # Notebook header fields: entry number, date and status from each note's frontmatter.
+  # Status shown as a small chip under each entry's title.
   - source: "@quartz-community/note-properties"
     enabled: true
     options:
       includeAll: false
       includedProperties:
-        - no
-        - date
         - status
       excludedProperties: []
       hidePropertiesView: false
       collapsed: false
   - source: "@quartz-community/tag-list"
     enabled: true
+  - source: "@quartz-community/graph"
+    enabled: false
   - source: "@quartz-community/footer"
     enabled: true
     options:

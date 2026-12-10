@@ -16,6 +16,11 @@ description: A personal garden of notes, ideas and things I make.
     </span>
     <img class="bento-feature-img" src="./attachments/theyre-made-out-of-words/cover.webp" alt="Cover page of the comic They're Made Out of Words" />
   </a>
+  <a class="bento-card bento-plain bento-wide bento-arabic" href="./notes/min-allaqari-ila-allakatib">
+    <span class="bento-label">Essay · in Arabic</span>
+    <span class="bento-title" dir="rtl" lang="ar">من اللاقارئ إلى اللاكاتب</span>
+    <span class="bento-desc">A letter in reply to Nabil Al-Mahyawi's "No One Will Read This Book," on writing, reading and AI.</span>
+  </a>
   <a class="bento-card bento-violet" href="./notes/">
     <span class="bento-label">Notes</span>
     <span class="bento-title">Ideas in progress</span>

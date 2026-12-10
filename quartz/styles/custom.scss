@@ -333,3 +333,48 @@ article details {
     font-weight: 600;
   }
 }
+
+// Arabic entries (cssclasses: rtl, applied to the article): right-to-left, with a Naskh font.
+main.center:has(article.rtl) .page-header,
+article.rtl {
+  direction: rtl;
+  text-align: right;
+}
+
+article.rtl,
+main.center:has(article.rtl) .article-title {
+  font-family: "Noto Naskh Arabic", "Geeza Pro", "Traditional Arabic", "Amiri", var(--bodyFont), serif;
+}
+
+article.rtl {
+  font-size: 1.15rem;
+  line-height: 2;
+}
+
+article.rtl blockquote {
+  border-left: none;
+  border-right: 3px solid var(--tertiary);
+  padding: 0 1rem 0 0;
+}
+
+main.center:has(article.rtl) .breadcrumb-container {
+  direction: ltr;
+  text-align: left;
+}
+
+.bento a.bento-wide {
+  grid-column: span 2;
+  min-height: 0;
+  gap: 0.5rem;
+}
+
+.bento-arabic .bento-title {
+  font-family: "Noto Naskh Arabic", "Geeza Pro", "Traditional Arabic", "Amiri", var(--bodyFont), serif;
+  font-size: 1.5rem;
+  text-align: right;
+}
+
+main.center:has(article.rtl) ul.tags {
+  direction: ltr;
+  justify-content: flex-end;
+}

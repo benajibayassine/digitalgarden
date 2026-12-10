@@ -8,6 +8,14 @@ description: A personal garden of notes, ideas and things I make.
     <p class="bento-kicker">Hi, I'm Yassine.</p>
     <p class="bento-lead">A garden of half-formed ideas and things I make, about minds, AI, decisions and whatever I'm curious about this season.</p>
   </div>
+  <a class="bento-card bento-feature" href="./works/theyre-made-out-of-words">
+    <span class="bento-feature-text">
+      <span class="bento-label">New · Comic</span>
+      <span class="bento-title">They're Made Out of Words</span>
+      <span class="bento-desc">First contact, two suns, and a very helpful machine. Inspired by Terry Bisson's "They're Made Out of Meat," adapted to the current state of AI.</span>
+    </span>
+    <img class="bento-feature-img" src="./attachments/theyre-made-out-of-words/cover.webp" alt="Cover page of the comic They're Made Out of Words" />
+  </a>
   <a class="bento-card bento-violet" href="./notes/">
     <span class="bento-label">Notes</span>
     <span class="bento-title">Ideas in progress</span>

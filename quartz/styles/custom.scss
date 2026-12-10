@@ -274,3 +274,62 @@ body[data-slug="index"] {
   color: var(--gray);
   margin: 0.5rem 0.25rem 0;
 }
+
+// Featured piece on the home page: text beside a cover image.
+.bento a.bento-feature,
+.bento a.bento-feature:hover {
+  grid-column: span 2;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 1rem;
+  padding: 0;
+  overflow: hidden;
+  background: var(--card);
+}
+
+.bento-feature-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.2rem 0 1.2rem 1.2rem;
+  flex: 1 1 auto;
+  min-width: 0;
+
+  .bento-label { color: var(--rose-label); }
+  .bento-title { color: var(--dark); font-size: 1.25rem; }
+}
+
+.bento-desc {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--darkgray);
+}
+
+.bento .bento-feature-img {
+  width: 38%;
+  max-width: 220px;
+  object-fit: cover;
+  object-position: top;
+  margin: 0;
+  border-radius: 0;
+  flex: 0 0 auto;
+}
+
+// Comic pages: full width, gently rounded, with space between them.
+body[data-slug^="works/"] article img {
+  width: 100%;
+  border-radius: 12px;
+  margin: 0.75rem 0;
+}
+
+article details {
+  margin-top: 1.5rem;
+  background: var(--light);
+  border-radius: 16px;
+  padding: 0.75rem 1rem;
+
+  summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+}

@@ -23,6 +23,6 @@ You can do all of this from github.com in a browser, phone included: use "Add fi
 
 ## Still to set up
 
-- **Analytics**: create a free GoatCounter account and put its code in `quartz.config.yaml` (see the comment there).
+- **Analytics**: GoatCounter, dashboard at https://benajibayassine.goatcounter.com
 - **Comments**: turn on Discussions in this repository, install the giscus app, then fill in and enable the `comments` plugin.
 - **Email subscriptions**: create a Buttondown account and add its signup form to `content/subscribe.md`.

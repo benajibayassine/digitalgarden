@@ -3,11 +3,10 @@ configuration:
   pageTitle: "Yassine's garden"
   pageTitleSuffix: " · Yassine's garden"
   baseUrl: benajibayassine.github.io/digitalgarden
-  # Analytics: create a free GoatCounter account, then replace null with:
-  #   analytics:
-  #     provider: goatcounter
-  #     websiteId: YOUR-GOATCOUNTER-CODE
-  analytics: null
+  # Analytics: dashboard at https://benajibayassine.goatcounter.com
+  analytics:
+    provider: goatcounter
+    websiteId: benajibayassine
   theme:
     fontOrigin: googleFonts
     cdnCaching: true

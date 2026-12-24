@@ -8,6 +8,16 @@ description: A personal garden of notes, ideas and things I make.
     <p class="bento-kicker">Hi, I'm Yassine.</p>
     <p class="bento-lead">A garden of half-formed ideas and things I make, about minds, AI, decisions and whatever I'm curious about this season.</p>
   </div>
+  <!-- bab -->
+  <a class="bento-card bento-feature" href="./beni-makada-project/">
+    <span class="bento-feature-text">
+      <span class="bento-label">New · For children</span>
+      <span class="bento-title">Learn Darija with Fizo and Wimzo</span>
+      <span class="bento-desc">Short videos and games in Moroccan Darija and English. Part of the Beni Makada Project.</span>
+    </span>
+    <img class="bento-feature-img" src="./attachments/bab/card.jpg" alt="Fizo the fox and Wimzo the raccoon at a blue door" />
+  </a>
+  <!-- /bab -->
   <a class="bento-card bento-feature" href="./works/theyre-made-out-of-words">
     <span class="bento-feature-text">
       <span class="bento-label">New · Comic</span>

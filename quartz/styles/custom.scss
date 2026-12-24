@@ -378,3 +378,32 @@ main.center:has(article.rtl) ul.tags {
   direction: ltr;
   justify-content: flex-end;
 }
+
+// Bab lessons start
+.bab-start,
+.bab-start:hover {
+  display: block;
+  opacity: 1 !important;
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #1b1433;
+  text-decoration: none;
+
+  img {
+    display: block;
+    width: 100%;
+    margin: 0;
+    border-radius: 0;
+  }
+
+  span {
+    display: block;
+    padding: 0.9rem 1.2rem;
+    color: #ffd84a;
+    font-size: 1.3rem;
+    font-weight: 700;
+    text-align: center;
+  }
+}
+// Bab lessons end

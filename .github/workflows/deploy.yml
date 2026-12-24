@@ -22,6 +22,16 @@ jobs:
         with:
           fetch-depth: 0
       - uses: quartz-community/action@v1
+        id: quartz
+        with:
+          upload-pages-artifact: "false"
+      # the Bab lessons are finished pages with a game, so they are copied as they are
+      - run: if [ -d bab ]; then cp -r bab "$SITE/bab"; fi
+        env:
+          SITE: ${{ steps.quartz.outputs.output }}
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: ${{ steps.quartz.outputs.output }}
 
   deploy:
     needs: build

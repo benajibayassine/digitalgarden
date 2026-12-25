@@ -3,7 +3,7 @@
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,m=>'&#'+m.charCodeAt()+';');
 const B=window.BAB,WORDS=B.words,ALL=[...B.words,...B.review],G=B.kit;
-const SPR={'fizo-idle':0,'fizo-wave':1,'fizo-talk':2,'fizo-happy':3,'fizo-blink':4,'wimzo-idle':5,'wimzo-wave':6,'wimzo-talk':7,'wimzo-happy':8,'wimzo-blink':9,'tamzo-stand':10,'tamzo-walk':11,'tamzo-jump':12,'tamzo-blink':13,'ronzo-idle':14,'ronzo-wave':15,'ronzo-happy':16,'klakzo-idle':17,'klakzo-wave':18,'klakzo-happy':19};
+const SPR={'fizo-idle':0,'fizo-wave':1,'fizo-talk':2,'fizo-happy':3,'fizo-blink':4,'wimzo-idle':5,'wimzo-wave':6,'wimzo-talk':7,'wimzo-happy':8,'wimzo-blink':9,'tamzo-stand':10,'tamzo-walk':11,'tamzo-jump':12,'tamzo-blink':13,'ronzo-idle':14,'ronzo-wave':15,'ronzo-happy':16,'klakzo-idle':17,'klakzo-wave':18,'klakzo-happy':19,'mizo-idle':20,'mizo-wave':21,'mizo-happy':22};
 // the text of the game in each learning direction. T.darija is read by someone who speaks the other language, T.other by someone who speaks Darija.
 const fill=(s,o)=>s.replace(/\{(\w+)\}/g,(m,k)=>k in o?o[k]:m),iso=s=>`\u2066${s}\u2069`,bare=s=>s.replace(/[?؟]/g,'');
 const T={darija:{...B.text.other,me:'wimzo',you:'fizo',scene:B.scenes.other},other:{...B.text.darija,me:'fizo',you:'wimzo',ar:1,scene:B.scenes.darija}};

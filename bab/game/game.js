@@ -3,7 +3,7 @@
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,m=>'&#'+m.charCodeAt()+';');
 const B=window.BAB,WORDS=B.words,ALL=[...B.words,...B.review],G=B.kit;
-const SPR={'fizo-idle':0,'fizo-wave':1,'fizo-talk':2,'fizo-happy':3,'fizo-blink':4,'wimzo-idle':5,'wimzo-wave':6,'wimzo-talk':7,'wimzo-happy':8,'wimzo-blink':9,'tamzo-stand':10,'tamzo-walk':11,'tamzo-jump':12,'tamzo-blink':13};
+const SPR={'fizo-idle':0,'fizo-wave':1,'fizo-talk':2,'fizo-happy':3,'fizo-blink':4,'wimzo-idle':5,'wimzo-wave':6,'wimzo-talk':7,'wimzo-happy':8,'wimzo-blink':9,'tamzo-stand':10,'tamzo-walk':11,'tamzo-jump':12,'tamzo-blink':13,'ronzo-idle':14,'ronzo-wave':15,'ronzo-happy':16};
 // the text of the game in each learning direction. T.darija is read by someone who speaks the other language, T.other by someone who speaks Darija.
 const fill=(s,o)=>s.replace(/\{(\w+)\}/g,(m,k)=>k in o?o[k]:m),iso=s=>`\u2066${s}\u2069`,bare=s=>s.replace(/[?؟]/g,'');
 const T={darija:{...B.text.other,me:'wimzo',you:'fizo',scene:B.scenes.other},other:{...B.text.darija,me:'fizo',you:'wimzo',ar:1,scene:B.scenes.darija}};
@@ -133,9 +133,11 @@ function step(dt){
  if(S.phase==='win'){party+=dt;open=Math.min(1,open+dt*1.6)}
  if(faceT>0)faceT-=dt;else face=null;
  bits=bits.filter(b=>(b.t+=dt)<.7)}
+// a guest of the lesson comes for the last tea
+const guest=()=>B.guest&&(S.phase==='ask'&&S.at===4||S.phase==='yes'&&S.at===5);
 function draw(){
  const end=S.phase==='win'||S.phase==='type',me=S.mode?T[S.mode].me:'wimzo',you=S.mode?T[S.mode].you:'fizo';
- {const want=Math.max(0,Math.min(W-vw,end||!S.mode?DOOR-vw/2:S.phase==='ask'?(p.x+p.dir*13)-vw/2:p.x-vw*(p.dir>0?.4:.6)));cam=cam===null||calm.matches?want:cam+(want-cam)*.09}
+ {const want=Math.max(0,Math.min(W-vw,end||!S.mode?DOOR-vw/2:S.phase==='ask'?p.x+(friend.x>p.x?1:-1)*(guest()?25:13)-vw/2:p.x-vw*(p.dir>0?.4:.6)));cam=cam===null||calm.matches?want:cam+(want-cam)*.09}
  const X=Math.round(cam);c.setTransform(1,0,0,1,0,0);c.imageSmoothingEnabled=false;c.clearRect(0,0,vw,81);c.translate(-X,0);
  c.drawImage(img.street,0,0);c.drawImage(img['door-closed'],DOOR-38,0);
  if(open>0){const h=Math.round(17*open);c.drawImage(img['door-open'],38-h,30,2*h,41,DOOR-h,30,2*h,41)}
@@ -145,6 +147,7 @@ function draw(){
  if(rug)carpet(rug.x,rug.top+(mv&&!p.on?Math.sin(clock*3)*.8:0));
  if(S.phase==='win'){const h=mv?bob*4:0;spr(you+'-happy',DOOR+30,77-h,true);spr(clock%.5<.25?'tamzo-jump':'tamzo-stand',DOOR-52,78-h,true)}
  else{const talk=S.phase==='ask'&&teaRound(),n=friend.run?'-idle':talk?(friendWord()?(clock%.4<.2?'-talk':'-idle'):clock%.6<.3?'-wave':'-happy'):blink?'-blink':here()&&teaRound()&&clock%2<.9?'-wave':'-idle';
+  if(guest())spr(B.guest+(clock%.8<.4?'-wave':'-happy'),friend.x+(friend.x>p.x?25:-25),77-(mv?bob:0),friend.x>p.x);
   spr(you+n,friend.x,77-hop(friend.run)-(talk?bob*2:0),friend.run?friend.run<0:friend.x>p.x);
   if(!goat.off||Math.abs(goat.x-cam-vw/2)<vw){const g=goat,right=g.held?g.x<p.x:g.dir>0;spr('tamzo-'+(g.air?'jump':g.run?(clock%.24<.12?'walk':'jump'):blink?'blink':'stand'),g.x,78-g.y-hop(g.run&&!g.air),g.wall||g.off?false:right);
    if(!teaRound()&&S.at<5&&!g.off&&!g.wall)lampAt(g.x+(right?9:-9),78-g.y-30-hop(g.run))}}

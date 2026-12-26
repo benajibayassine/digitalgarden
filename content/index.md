@@ -11,7 +11,7 @@ description: A personal garden of notes, ideas and things I make.
   <!-- bab -->
   <a class="bento-card bento-feature" href="./beni-makada-project/">
     <span class="bento-feature-text">
-      <span class="bento-label">New · For children</span>
+      <span class="bento-label">New · For everyone</span>
       <span class="bento-title">Learn Darija with Fizo and Wimzo</span>
       <span class="bento-desc">Short videos and games in Moroccan Darija and English. Part of the Beni Makada Project.</span>
     </span>

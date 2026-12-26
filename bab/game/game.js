@@ -15,7 +15,7 @@ const W=470,DOOR=235,JUMP=72;
 const TEAS={0:[[205,50],[285,14],[340,62]],2:[[205,50],[285,14],[340,62]],4:[[60,14],[395,50],[140,62]]},FRIEND={0:415,2:415,4:300};
 const calm=matchMedia('(prefers-reduced-motion: reduce)');
 const cv=$('cv'),c=cv.getContext('2d'),img={};let vw=140,ready=0;
-for(const n of['street','door-closed','door-open','sprites']){img[n]=new Image();img[n].onload=()=>{ready++};img[n].src=G+n+'.png'}
+for(const n of['street','door-closed','door-open','sprites']){img[n]=new Image();img[n].onload=()=>{ready++};img[n].src=G+n+(n!=='sprites'&&B.art||'')+'.png'}
 const SFX=new Set(['jump','tea','knock','door','goat','lamp','try']),snd={};function play(id){try{const a=snd[id]||(snd[id]=new Audio((SFX.has(id)?G+'sounds/':'audio/')+id+'.mp3'));stopVideo();a.currentTime=0;a.play().catch(()=>{})}catch{}}
 // game sounds are saved at the right loudness, because phones ignore volume set by a page
 // The video comes from YouTube once its id is here (the part after v= or youtu.be/). Until then the page plays its own copy.

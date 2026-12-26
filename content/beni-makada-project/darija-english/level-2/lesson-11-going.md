@@ -12,8 +12,8 @@ The friends see a train on TV and want to go to Marrakech. Learn to ask where so
 
 | English | Darija | <span dir="rtl" lang="ar">الدارجة</span> |
 | --- | --- | --- |
-| Where are you going? | fin ghadi? | <span dir="rtl" lang="ar">فين غادي؟</span> |
-| I'm going | ana ghadi | <span dir="rtl" lang="ar">أنا غادي</span> |
+| Where are you going? | fin ghadi? / ghadia? | <span dir="rtl" lang="ar">فين غادي؟ / غادية؟</span> |
+| I'm going | ana ghadi / ghadia | <span dir="rtl" lang="ar">أنا غادي / غادية</span> |
 | Train | tran | <span dir="rtl" lang="ar">طران</span> |
 | Bus | tobis | <span dir="rtl" lang="ar">طوبيس</span> |
 | Taxi | taxi | <span dir="rtl" lang="ar">طاكسي</span> |

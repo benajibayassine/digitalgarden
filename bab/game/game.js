@@ -13,6 +13,9 @@ const W=470,DOOR=235,JUMP=72;
 // rounds: 0, 2 and 4 = collect three glasses and take them to the friend; 1 and 3 = catch Tamzo
 // a glass is [place, height]: 14 = walk into it, 50 = jump, 62 = jump from the flying carpet. Written for a friend on the right, turned round for the left.
 const TEAS={0:[[205,50],[285,14],[340,62]],2:[[205,50],[285,14],[340,62]],4:[[60,14],[395,50],[140,62]]},FRIEND={0:415,2:415,4:300};
+// a lesson can have more than five words: every game asks five of them, and the next game takes the others first
+let five=WORDS.slice(0,5),bag=[];
+function deal(){if(WORDS.length<=5)return;if(bag.length<5)bag=[...bag,...shuffle(WORDS.filter(w=>!bag.includes(w)))];five=bag.splice(0,5)}
 const calm=matchMedia('(prefers-reduced-motion: reduce)');
 const cv=$('cv'),c=cv.getContext('2d'),img={};let vw=140,ready=0;
 for(const n of['street','door-closed','door-open','sprites']){img[n]=new Image();img[n].onload=()=>{ready++};img[n].src=G+n+(n!=='sprites'&&B.art||'')+'.png'}
@@ -44,7 +47,7 @@ function start(){S={mode:null,at:0,phase:'start'};p={x:DOOR,y:0,vy:0,dir:1};open
  <button class="pick" id="goD">${esc(B.page.iSpeak)}${done.darija?' ✓':''}<br>${esc(B.page.playIn)}</button>
  <button class="pick" id="goE" lang="ar">${esc(B.pageDarija.iSpeak)}${done.other?' ✓':''}<br>${esc(B.nameInDarija)}</button></div>`);
  $('goD').onclick=()=>begin('darija');$('goE').onclick=()=>begin('other')}
-function begin(m){stopVideo();S={mode:m,at:0,phase:'walk'};music();p={x:DOOR,y:0,vy:0,dir:1};cam=null;open=0;party=0;typed=[];friend={x:FRIEND[0],to:FRIEND[0]};goat={x:300,y:45,wall:1};round();walk()}
+function begin(m){stopVideo();deal();S={mode:m,at:0,phase:'walk'};music();p={x:DOOR,y:0,vy:0,dir:1};cam=null;open=0;party=0;typed=[];friend={x:FRIEND[0],to:FRIEND[0]};goat={x:300,y:45,wall:1};round();walk()}
 // set up the next errand on the far side of the street, so the way there keeps changing
 function round(){tea=[];rug=null;goal=null;const n=S.at;if(n>4)return;
  if(teaRound()){const flip=n>0&&(n===4?p.x<DOOR:p.x>DOOR),m=x=>flip?W-x:x;tea=TEAS[n].map(([x,h])=>({x:m(x),h}));const c=tea.find(g=>g.h>60);rug={x0:c.x,x:c.x,top:12};friend.to=m(FRIEND[n]);if(n===2||n===4)goat={x:goat.x,y:0,off:1}}
@@ -62,7 +65,7 @@ const stands=()=>p.vy===0&&(p.y===0||p.on);
 function jump(){if(here()&&stands()){p.vy=JUMP;p.on=false;play('jump')}}
 // what the friend says in the speech bubble while asking: the word before the answer in a conversation, such as "how are you?" before "fine"
 const friendWord=()=>{const id=B.friendSays[S.at];return id?ALL.find(w=>w.id===id):null};
-function ask(){S.phase='ask';keys={};const t=T[S.mode],w=WORDS[S.at];
+function ask(){S.phase='ask';keys={};const t=T[S.mode],w=five[S.at];
  const fw=friendWord();if(fw)play(ansId(fw));
  const o=shuffle([w,...shuffle(ALL.filter(x=>x!==w)).slice(0,2)]);
  panel(`<p>${L(t.scene[S.at])}</p><h3>${L(t.ask(w))}</h3><div class="opts" dir="ltr">${o.map(x=>`<button data-w="${x.id}">${ans(x)}</button>`).join('')}</div><div id="say" role="status"></div>`);
@@ -77,7 +80,7 @@ function judge(v,w){v=norm(v);if(!v)return 0;const list=S.mode==='darija'?w.acce
  if(list.includes(f))return 2;if(ALL.some(o=>o!==w&&(S.mode==='darija'?o.acceptDarija:o.accept).includes(f)))return 0;
  return list.some(k=>k.length>=5&&dist(f,k)<=1)?1:0}
 let q=[];
-function door(){S.phase='type';play('knock');keys={};q=shuffle(WORDS).slice(0,2);typed=[];write()}
+function door(){S.phase='type';play('knock');keys={};q=shuffle(five).slice(0,2);typed=[];write()}
 function write(msg){const t=T[S.mode],w=q[typed.length];let hints=0;
  panel(`<h3>${L(t.type(w))}</h3>${t.typeHelp?`<p>${t.typeHelp}</p>`:''}<form class="row" id="f"><input id="ans" dir="auto" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="${esc(t.type(w))}"><button class="main">${L(t.open)}</button><button type="button" class="soft" id="hint">${L(t.hint)}</button></form><div id="say" role="status">${msg?L(msg):''}</div>`);
  $('hint').onclick=()=>{hints++;const a=bare(S.mode==='darija'?w.lat:w.text);const h=a.slice(0,Math.min(a.length,hints*2));$('say').textContent=t.starts(h);if(hints>1)play(ansId(w));$('ans').focus()};
@@ -182,6 +185,6 @@ const sp='<svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" ar
 const hear=w=>esc(fill(B.page.hear,{w}));
 $('list').innerHTML=WORDS.map(w=>`<li><button data-s="${B.lang}-${w.id}" aria-label="${hear(w.text)}">${sp}<span>${esc(w.text)}</span></button><button data-s="${w.id}" dir="rtl" aria-label="${hear(w.lat)}">${sp}<span><span lang="ar">${w.ar}</span><small dir="ltr">${w.lat}</small></span></button></li>`).join('');
 $('list').onclick=e=>{const b=e.target.closest('button');if(b)play(b.dataset.s)};
-window.__bab={get s(){return{phase:S.phase,at:S.at,x:p.x,y:p.y,q:q.map(w=>w.id),n:typed.length,tea:tea.map(g=>({...g})),friend:friend.x,goat:goat.x,cam,vw}}};
+window.__bab={get s(){return{w:five.map(w=>w.id),phase:S.phase,at:S.at,x:p.x,y:p.y,q:q.map(w=>w.id),n:typed.length,tea:tea.map(g=>({...g})),friend:friend.x,goat:goat.x,cam,vw}}};
 start();requestAnimationFrame(tick);
 }

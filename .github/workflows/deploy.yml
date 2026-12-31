@@ -29,6 +29,10 @@ jobs:
       - run: if [ -d bab ]; then cp -r bab "$SITE/bab"; fi
         env:
           SITE: ${{ steps.quartz.outputs.output }}
+      # the levels and lessons are listed from the first to the last
+      - run: python3 .github/order_lessons.py "$SITE"
+        env:
+          SITE: ${{ steps.quartz.outputs.output }}
       - uses: actions/upload-pages-artifact@v5
         with:
           path: ${{ steps.quartz.outputs.output }}
